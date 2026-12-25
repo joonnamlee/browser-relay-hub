@@ -1,4 +1,4 @@
-import { isTaskRequest } from '../../extension/protocol.js';
+const isTaskRequest = (method, path) => ["/api/read", "/api/observe"].includes(path) || (method === "POST" && ["/api/actions", "/api/evaluate", "/api/tabs/focus"].includes(path));
 
 // Shared by the Node hub and the Worker. No browser task may outlive a lost
 // synchronous RPC merely because its HTTP caller did not use our SDK.
