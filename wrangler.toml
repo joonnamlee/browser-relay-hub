@@ -1,0 +1,19 @@
+name = "browser-relay-hub"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["enable_request_signal"]
+workers_dev = true
+
+# Self-hosters: `wrangler deploy` publishes this to
+# https://browser-relay-hub.<your-subdomain>.workers.dev — use that URL as the
+# extension's "Public relay". To put it on your own domain, add a route, e.g.:
+#   routes = [{ pattern = "relay.example.com", custom_domain = true }]
+
+[durable_objects]
+bindings = [
+  { name = "DEVICES", class_name = "BrowserRelayDevice" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BrowserRelayDevice"]
